@@ -1,0 +1,7 @@
+/* abre una forma: descomprime y reconstruye las mallas de sus partes */
+const des=(v,b)=>b===16?((v>>>1)^-(v&1))<<16>>16:((v>>>1)^-(v&1))<<24>>24;
+export async function abreForma(J){const s=atob(J.m),z=new Uint8Array(s.length);for(let i=0;i<z.length;i++)z[i]=s.charCodeAt(i);const b=new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());let w=0;
+ const partes=J.partes.map(([id,L,pal,lo,n,ni])=>{const e=J.e;const p=new Float32Array(n*3),v=new Float32Array(n*3),a=[9,9,9],B=[-9,-9,-9];for(let k=0;k<3;k++){let x=0;for(let i=0;i<n;i++){x=(x+des(b[w+i]|b[w+n+i]<<8,16))&65535;const q=lo[k]+x*e-J.ctr[k];p[i*3+k]=q;if(q<a[k])a[k]=q;if(q>B[k])B[k]=q}w+=2*n}
+  const o=[new Int8Array(n),new Int8Array(n)];for(let k=0;k<2;k++){let x=0;for(let i=0;i<n;i++){x=(x+des(b[w+i],8))<<24>>24;o[k][i]=x}w+=n}for(let i=0;i<n;i++){let x=o[0][i]/127,y=o[1][i]/127,q=1-Math.abs(x)-Math.abs(y);if(q<0){const c=(1-Math.abs(y))*(x>=0?1:-1),d=(1-Math.abs(x))*(y>=0?1:-1);x=c;y=d}const l=Math.hypot(x,y,q)||1;v[i*3]=x/l;v[i*3+1]=y/l;v[i*3+2]=q/l}
+  const c=b.slice(w,w+n);w+=n;const s=new Uint8Array(n);{let x=0;for(let i=0;i<n;i++){x=(x+des(b[w+i],8))&255;s[i]=x*4+3}w+=n}
+  const I=new Uint16Array(ni);let alto=0;for(let i=0;i<ni;i++){const d=b[w+i]|b[w+ni+i]<<8;I[i]=alto-d;if(!d)alto++}w+=2*ni;return{id,L,pal,n,p,v,c,s,i:I,a,b:B}});return{esc:J.esc,partes}}

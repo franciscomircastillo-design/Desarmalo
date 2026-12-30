@@ -1,0 +1,5 @@
+Desármalo usa:
+- three.js (MIT) https://threejs.org
+- Tipografía Fredoka (SIL Open Font License 1.1)
+- Instrumentos de FluidR3 GM (Creative Commons Atribución 3.0), de Frank Wen, en la versión de MIDI.js Soundfonts de Benjamin Gleitzman
+- Golpes de madera de Freesound (Creative Commons 0)
